@@ -38,8 +38,12 @@ object ExtractionPhase extends DaisyPhase {
     //   "make sure to set the ECLIPSE_HOME environment variable to your Eclipse installation home directory"
     // ))
 
-    settings.classpath.value   = scalaLib
-    settings.usejavacp.value   = false
+    val javaVersion = System.getProperty("java.version", "1.8")
+    val isJava9Plus = !javaVersion.startsWith("1.") ||
+      javaVersion.startsWith("1.9")
+
+    settings.classpath.value  = scalaLib
+    settings.usejavacp.value  = isJava9Plus
     settings.deprecation.value = true
     settings.Yrangepos.value   = true
     settings.skip.value        = List("patmat")

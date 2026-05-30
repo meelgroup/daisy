@@ -183,8 +183,10 @@ object Main {
             ctx.reporter.warning(msg)
           case e: DaisyFatalError =>
             ctx.reporter.info("Something really bad happened. Cannot continue.")
-          case _ : Throwable =>
+            e.printStackTrace()
+          case e : Throwable =>
             ctx.reporter.info("Something really bad happened. Cannot continue.")
+            e.printStackTrace()
         }
         ctx.timers.get("total").stop
         ctx.reporter.info("time: \n" + ctx.timers.toString)

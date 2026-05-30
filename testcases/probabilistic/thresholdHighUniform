@@ -1,5 +1,5 @@
 doppler=-20
-sine="0.95"
+sine=0.95
 sineOrder3=0.95
 sqroot=-1.0
 bspline0=0.001
